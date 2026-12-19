@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amit | Academic &amp; Research Portfolio</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              dark: '#1B4332',
+              mid: '#2D6A4F',
+              light: '#D8F3DC',
+              accent: '#40916C',
+              tint: '#EFF8F1',
+            },
+            surface: '#F8F9FA',
+            charcoal: '#1F2937',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Smooth accordion animation for expandable research paper cards */
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.4s ease-out, opacity 0.3s ease-out;
+    }
+    .accordion-content.open {
+      max-height: 700px;
+      opacity: 1;
+      transition: max-height 0.5s ease-in, opacity 0.35s ease-in;
+    }
+    .chevron-icon {
+      transition: transform 0.3s ease;
+    }
+    .chevron-icon.open {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="bg-surface text-charcoal font-sans antialiased selection:bg-forest-light selection:text-forest-dark">
+
+  <!-- Toast Notification (replaces alert) -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0 bg-forest-dark text-white px-5 py-3 rounded-xl shadow-lg border border-forest-accent flex items-center gap-3">
+    <svg class="w-5 h-5 text-forest-light shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toast-message" class="text-sm font-medium">Copied to clipboard!</span>
+  </div>
+
+  <!-- Navigation Bar -->
+  <nav class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-forest-light shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-lg bg-forest-dark text-forest-light flex items-center justify-center font-serif font-bold text-lg shadow-sm group-hover:bg-forest-mid transition-colors">
+          A
+        </span>
+        <span class="font-serif font-bold text-forest-dark text-lg tracking-tight">Amit</span>
+      </a>
+
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-charcoal/80">
+        <a href="#research" class="hover:text-forest-mid transition-colors">Research Papers</a>
+        <a href="#experience" class="hover:text-forest-mid transition-colors">MDU Project</a>
+        <a href="#skills" class="hover:text-forest-mid transition-colors">Skills &amp; Methodology</a>
+        <a href="#languages" class="hover:text-forest-mid transition-colors">Languages</a>
+        <a href="#contact" class="px-4 py-2 rounded-lg bg-forest-dark text-white hover:bg-forest-mid transition-colors shadow-sm">Contact</a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-forest-dark hover:bg-forest-light/50 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-forest-light px-4 pt-2 pb-4 space-y-1 shadow-md">
+      <a href="#research" class="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-forest-tint hover:text-forest-dark">Research Papers</a>
+      <a href="#experience" class="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-forest-tint hover:text-forest-dark">MDU Project</a>
+      <a href="#skills" class="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-forest-tint hover:text-forest-dark">Skills &amp; Methodology</a>
+      <a href="#languages" class="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-forest-tint hover:text-forest-dark">Languages</a>
+      <a href="#contact" class="block px-3 py-2.5 rounded-lg text-sm font-semibold bg-forest-dark text-white text-center mt-2">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header id="top" class="relative bg-gradient-to-br from-forest-dark via-forest-mid to-forest-dark text-white overflow-hidden">
+    <!-- Subtle geometric grid background -->
+    <div class="absolute inset-0 opacity-10 pointer-events-none" aria-hidden="true">
+      <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#D8F3DC" stroke-width="0.8" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#grid)" />
+      </svg>
+    </div>
+
+    <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-forest-light/15 border border-forest-light/30 text-forest-light text-xs font-semibold tracking-wider uppercase mb-6">
+          <span class="w-2 h-2 rounded-full bg-forest-light"></span>
+          Academic &amp; Research Portfolio
+        </div>
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-4">
+          Amit
+        </h1>
+        <p class="text-lg sm:text-xl font-medium text-forest-light leading-relaxed mb-6">
+          B.A. History (Honours) &mdash; 5th Semester <span class="opacity-60 mx-1.5">|</span> Maharshi Dayanand University (MDU), Rohtak
+        </p>
+        <p class="text-base sm:text-lg text-white/85 leading-relaxed mb-8 max-w-2xl">
+          Dedicated history undergraduate and academic researcher specializing in multi-disciplinary investigation. Focused on deciphering ancient script structures and analyzing the decline of endangered Indian languages through archival records, archaeological scholarship, media synthesis, and AI-assisted data analysis.
+        </p>
+        <div class="flex flex-wrap gap-3 sm:gap-4">
+          <a href="#research" class="px-6 py-3 rounded-xl bg-forest-light text-forest-dark font-semibold text-sm hover:bg-white transition-colors shadow-sm">
+            Explore Research Papers
+          </a>
+          <a href="#contact" class="px-6 py-3 rounded-xl bg-white/10 border border-white/25 text-white font-semibold text-sm hover:bg-white/20 transition-colors">
+            Contact Details
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-20">
+
+    <!-- Featured Research Papers Section (Interactive Expandable Cards) -->
+    <section id="research" class="scroll-mt-24">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-forest-mid">Selected Works</span>
+        <h2 class="font-serif text-3xl font-bold text-forest-dark mt-1 mb-2">Featured Research Papers</h2>
+        <div class="h-1 w-16 bg-forest-mid rounded-full mb-3"></div>
+        <p class="text-sm sm:text-base text-charcoal/70">Select a research card below to expand its detailed methodology, sources, and key findings.</p>
+      </div>
+
+      <div class="space-y-5">
+        <!-- Research Paper Card 1: Harappan Script -->
+        <article class="bg-white rounded-2xl border border-forest-light shadow-sm hover:shadow-md transition-shadow overflow-hidden">
+          <button
+            type="button"
+            onclick="toggleAccordion('paper-1-content', 'paper-1-icon', this)"
+            aria-expanded="false"
+            aria-controls="paper-1-content"
+            class="w-full text-left p-6 sm:p-7 flex justify-between items-start gap-4 focus:outline-none"
+          >
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-forest-light text-forest-dark text-xs font-semibold">Ancient Epigraphy</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-surface text-charcoal/75 text-xs font-medium border border-gray-200">Symbol Analysis</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-surface text-charcoal/75 text-xs font-medium border border-gray-200">AI-Assisted Data</span>
+              </div>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-forest-dark leading-snug">
+                Harappan Script: Grammatical Order &amp; Symbol Analysis
+              </h3>
+              <p class="text-sm text-charcoal/70 mt-2">
+                An investigation into positional sequences and recurring signs—specifically the ‘matka’ symbol—across archaeological reports and modern analytical tools.
+              </p>
+            </div>
+            <div class="shrink-0 w-9 h-9 rounded-full bg-forest-tint border border-forest-light flex items-center justify-center text-forest-dark mt-1">
+              <svg id="paper-1-icon" class="w-5 h-5 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+          </button>
+
+          <div id="paper-1-content" class="accordion-content">
+            <div class="px-6 sm:px-7 pb-7 pt-3 border-t border-gray-100 bg-forest-tint/40 space-y-4">
+              <div>
+                <h4 class="text-xs font-bold uppercase tracking-wider text-forest-mid mb-1.5">Key Findings &amp; Structural Focus</h4>
+                <p class="text-sm sm:text-base text-charcoal/85 leading-relaxed">
+                  Examines the underlying grammatical order of the Harappan script by mapping recurring character placements. A primary highlight of the study is the positional analysis of the <strong>‘matka’ (jar) symbol</strong>, specifically evaluating its consistent appearance at the <strong>beginning and end</strong> of inscribed sequences as a potential grammatical or boundary marker.
+                </p>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4 pt-1">
+                <div class="bg-white p-4 rounded-xl border border-forest-light/80">
+                  <h5 class="text-xs font-bold uppercase tracking-wider text-forest-dark mb-1">Archaeological &amp; Academic Synthesis</h5>
+                  <p class="text-xs sm:text-sm text-charcoal/75 leading-relaxed">Synthesized findings from archaeological excavation reports, archival records, and competing scholarly interpretations.</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-forest-light/80">
+                  <h5 class="text-xs font-bold uppercase tracking-wider text-forest-dark mb-1">AI-Assisted Data Analysis</h5>
+                  <p class="text-xs sm:text-sm text-charcoal/75 leading-relaxed">Cross-referenced traditional historical hypotheses with pattern-recognition outputs generated through modern AI tools.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Research Paper Card 2: Endangered Languages -->
+        <article class="bg-white rounded-2xl border border-forest-light shadow-sm hover:shadow-md transition-shadow overflow-hidden">
+          <button
+            type="button"
+            onclick="toggleAccordion('paper-2-content', 'paper-2-icon', this)"
+            aria-expanded="false"
+            aria-controls="paper-2-content"
+            class="w-full text-left p-6 sm:p-7 flex justify-between items-start gap-4 focus:outline-none"
+          >
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-forest-light text-forest-dark text-xs font-semibold">Linguistic History</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-surface text-charcoal/75 text-xs font-medium border border-gray-200">Archival Records</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-surface text-charcoal/75 text-xs font-medium border border-gray-200">Media Synthesis</span>
+              </div>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-forest-dark leading-snug">
+                Endangered Languages &amp; Language Decline in India
+              </h3>
+              <p class="text-sm text-charcoal/70 mt-2">
+                A comparative study examining the causes and cultural impact of language decline using archival records and prominent national media sources.
+              </p>
+            </div>
+            <div class="shrink-0 w-9 h-9 rounded-full bg-forest-tint border border-forest-light flex items-center justify-center text-forest-dark mt-1">
+              <svg id="paper-2-icon" class="w-5 h-5 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+          </button>
+
+          <div id="paper-2-content" class="accordion-content">
+            <div class="px-6 sm:px-7 pb-7 pt-3 border-t border-gray-100 bg-forest-tint/40 space-y-4">
+              <div>
+                <h4 class="text-xs font-bold uppercase tracking-wider text-forest-mid mb-1.5">Research Scope</h4>
+                <p class="text-sm sm:text-base text-charcoal/85 leading-relaxed">
+                  Investigates the socio-historical and cultural factors driving the gradual decline of regional languages and unwritten dialects across India. Emphasizes the importance of linguistic preservation for sustaining regional identity and oral traditions.
+                </p>
+              </div>
+              <div class="bg-white p-4 rounded-xl border border-forest-light/80">
+                <h5 class="text-xs font-bold uppercase tracking-wider text-forest-dark mb-1">Archival &amp; Media Sources</h5>
+                <p class="text-xs sm:text-sm text-charcoal/75 leading-relaxed">
+                  Conducted a comparative study integrating historical archival documents with contemporary journalistic coverage and analytical reporting from sources such as <strong><em>The Hindu</em></strong> and <strong><em>India Today</em></strong>.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Collaborative Experience Section -->
+    <section id="experience" class="scroll-mt-24">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-forest-mid">Academic Teamwork</span>
+        <h2 class="font-serif text-3xl font-bold text-forest-dark mt-1 mb-2">Collaborative Experience</h2>
+        <div class="h-1 w-16 bg-forest-mid rounded-full"></div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-forest-light border-l-4 border-l-forest-mid shadow-sm p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <h3 class="font-serif text-2xl font-bold text-forest-dark">National-Level Harappan Script Research Project</h3>
+          <span class="inline-flex items-center px-3 py-1 rounded-full bg-forest-light text-forest-dark text-xs font-semibold w-fit">
+            MDU, Rohtak
+          </span>
+        </div>
+        <p class="text-sm font-semibold text-forest-mid mb-4">Research Team Contributor &nbsp;&bull;&nbsp; Maharshi Dayanand University, Rohtak</p>
+        <p class="text-sm sm:text-base text-charcoal/85 leading-relaxed mb-5">
+          Participated in a national-level university research project on the Harappan Script, collaborating closely with a structured academic research team. This experience established the analytical foundation for my independent paper on Harappan epigraphy.
+        </p>
+        <ul class="space-y-3 text-sm sm:text-base text-charcoal/85">
+          <li class="flex items-start gap-3">
+            <span class="mt-2 w-2 h-2 rounded-full bg-forest-mid shrink-0"></span>
+            <span><strong>Symbol Order Analysis:</strong> Contributed to mapping grammatical order and recurring symbol placements—including the boundary positioning of the ‘matka’ symbol—across inscriptions.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-2 w-2 h-2 rounded-full bg-forest-mid shrink-0"></span>
+            <span><strong>Team-Based Research:</strong> Collaborated systematically with fellow researchers to organize sources, verify comparative observations, and support collective project milestones.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Skills & Methodology Section -->
+    <section id="skills" class="scroll-mt-24">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-forest-mid">Capabilities</span>
+        <h2 class="font-serif text-3xl font-bold text-forest-dark mt-1 mb-2">Skills &amp; Methodology</h2>
+        <div class="h-1 w-16 bg-forest-mid rounded-full"></div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <div class="bg-white rounded-2xl border border-forest-light p-6 shadow-sm hover:border-forest-mid transition-colors">
+          <div class="w-11 h-11 rounded-xl bg-forest-light text-forest-dark flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <h3 class="font-serif font-bold text-lg text-forest-dark mb-2">Multi-Disciplinary Research</h3>
+          <p class="text-sm text-charcoal/75 leading-relaxed">
+            Integrating archival records, archaeological reports, scholarly literature, and credible media sources into cohesive historical studies.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white rounded-2xl border border-forest-light p-6 shadow-sm hover:border-forest-mid transition-colors">
+          <div class="w-11 h-11 rounded-xl bg-forest-light text-forest-dark flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+          </div>
+          <h3 class="font-serif font-bold text-lg text-forest-dark mb-2">Comparative &amp; AI-Assisted Analysis</h3>
+          <p class="text-sm text-charcoal/75 leading-relaxed">
+            Applying comparative analysis, data-driven synthesis, and AI-assisted research evaluation to uncover structured patterns in complex topics.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white rounded-2xl border border-forest-light p-6 shadow-sm hover:border-forest-mid transition-colors sm:col-span-2 lg:col-span-1">
+          <div class="w-11 h-11 rounded-xl bg-forest-light text-forest-dark flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <h3 class="font-serif font-bold text-lg text-forest-dark mb-2">Team Collaboration</h3>
+          <p class="text-sm text-charcoal/75 leading-relaxed">
+            Working effectively within academic research teams to coordinate documentation, share insights, and meet structured project goals.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Languages Section -->
+    <section id="languages" class="scroll-mt-24">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-forest-mid">Communication</span>
+        <h2 class="font-serif text-3xl font-bold text-forest-dark mt-1 mb-2">Languages</h2>
+        <div class="h-1 w-16 bg-forest-mid rounded-full"></div>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-5">
+        <div class="bg-white rounded-2xl border border-forest-light p-6 text-center shadow-sm">
+          <div class="font-serif text-2xl font-bold text-forest-dark mb-2">Haryanvi</div>
+          <span class="inline-block px-3 py-1 rounded-full bg-forest-mid text-white text-xs font-semibold">Native / Regional</span>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-forest-light p-6 text-center shadow-sm">
+          <div class="font-serif text-2xl font-bold text-forest-dark mb-2">Hindi</div>
+          <span class="inline-block px-3 py-1 rounded-full bg-forest-light text-forest-dark text-xs font-semibold">Full Proficiency</span>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-forest-light p-6 text-center shadow-sm">
+          <div class="font-serif text-2xl font-bold text-forest-dark mb-2">English</div>
+          <span class="inline-block px-3 py-1 rounded-full bg-forest-light text-forest-dark text-xs font-semibold">Full Proficiency</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Contact & Footer -->
+  <footer id="contact" class="bg-forest-dark text-white mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-forest-light">Get in Touch</span>
+          <h2 class="font-serif text-3xl font-bold text-white mt-1 mb-3">Contact</h2>
+          <p class="text-forest-light/85 text-sm sm:text-base leading-relaxed max-w-md">
+            Available for academic research collaborations, historical discussions, and project inquiries.
+          </p>
+        </div>
+
+        <div class="bg-forest-mid/40 border border-forest-light/20 rounded-2xl p-6 space-y-4">
+          <!-- Email Row -->
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 text-sm sm:text-base overflow-hidden">
+              <svg class="w-5 h-5 text-forest-light shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <a href="mailto:amitverma829522@gmail.com" id="contact-email" class="text-white hover:text-forest-light transition-colors truncate">
+                amitverma829522@gmail.com
+              </a>
+            </div>
+            <button
+              type="button"
+              onclick="copyToClipboard('contact-email', 'Email address copied!')"
+              class="text-xs px-3 py-1.5 rounded-lg bg-forest-dark/70 hover:bg-forest-dark text-forest-light font-medium transition-colors shrink-0"
+            >
+              Copy
+            </button>
+          </div>
+
+          <!-- Phone Row -->
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 text-sm sm:text-base overflow-hidden">
+              <svg class="w-5 h-5 text-forest-light shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+              <a href="tel:+919068118055" id="contact-phone" class="text-white hover:text-forest-light transition-colors truncate">
+                +91 9068118055
+              </a>
+            </div>
+            <button
+              type="button"
+              onclick="copyToClipboard('contact-phone', 'Phone number copied!')"
+              class="text-xs px-3 py-1.5 rounded-lg bg-forest-dark/70 hover:bg-forest-dark text-forest-light font-medium transition-colors shrink-0"
+            >
+              Copy
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-6 border-t border-forest-light/15 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-forest-light/70">
+        <p>&copy; 2026 Amit. Academic &amp; Research Portfolio.</p>
+        <p>B.A. History (Honours) &nbsp;|&nbsp; Maharshi Dayanand University, Rohtak</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Script -->
+  <script>
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Expandable Research Paper Cards
+    function toggleAccordion(contentId, iconId, buttonEl) {
+      const content = document.getElementById(contentId);
+      const icon = document.getElementById(iconId);
+      const isOpen = content.classList.toggle('open');
+      icon.classList.toggle('open');
+      buttonEl.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+
+    // Toast Notification Helper
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toast-message');
+      toastMessage.textContent = message;
+      toast.classList.remove('hidden');
+      void toast.offsetWidth; // trigger reflow
+      toast.classList.remove('translate-y-4', 'opacity-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 2800);
+    }
+
+    // Copy to Clipboard using execCommand for iframe compatibility
+    function copyToClipboard(elementId, message) {
+      const text = document.getElementById(elementId).innerText.trim();
+      const tempTextarea = document.createElement('textarea');
+      tempTextarea.value = text;
+      document.body.appendChild(tempTextarea);
+      tempTextarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(message);
+      } catch (err) {
+        showToast('Could not copy text.');
+      }
+      document.body.removeChild(tempTextarea);
+    }
+  </script>
+</body>
+</html>
